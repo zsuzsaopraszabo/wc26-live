@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slovenska ekipa – Evropski pokal, Poreč 2026</title>
+<style>
+:root{--bg:#eef4fb;--surface:#fff;--surface-2:#f3f7fc;--ink:#0b2240;--muted:#566b85;--line:#d3dfee;--blue:#1a6fc9;--navy:#0b2a55;--red:#d8322b;--green:#1f9d55;--yellow:#e8b21c;--r:14px;--shadow:0 1px 2px rgba(11,34,64,.06),0 4px 14px rgba(11,34,64,.06);--disp:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#081426;--surface:#0f2038;--surface-2:#132845;--ink:#e8f0fb;--muted:#9bb0c9;--line:#25406a;--blue:#5aa5f0;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--body)}a{color:var(--blue)}button{font:inherit;color:inherit}
+.hdr{position:relative;overflow:hidden;color:#fff;background:linear-gradient(110deg,#0b2a55 0%,#1a6fc9 60%,#4aa0ea 100%)}
+.hdr::after{content:"";position:absolute;right:-30px;bottom:-12px;width:320px;height:96px;background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/48px 48px;opacity:.22;transform:skewX(-14deg)}
+.hdr-in{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:20px 16px 26px}
+.eyebrow{font:700 12.5px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.hdr h1{margin:4px 0 6px;font:italic 800 clamp(30px,5.2vw,52px)/.95 var(--disp);text-transform:uppercase}
+.hdr p{margin:0;opacity:.95;max-width:60ch}.facts{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}.facts div{font-size:14px;opacity:.95}.facts b{display:block;font:800 30px/1 var(--disp)}
+.rib{height:6px;background:linear-gradient(90deg,#fff 0 33%,#005da4 0 66%,#ed1c24 0)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.bar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.bar .wrap{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 13px;cursor:pointer;text-align:left}.day b{display:block;font:800 18px/1.1 var(--disp);text-transform:uppercase}.day small{color:var(--muted);font-size:13px}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.day[aria-pressed=true] small{color:inherit;opacity:.8}
+select,input{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;width:100%}@media (max-width:700px){.bar{position:static}}
+.qb{display:flex;gap:8px;flex:1 1 100%}.qb .zen{flex:1 1 100%;padding:12px 8px;font-size:17px;border-color:#c8102e;color:#c8102e}.qb .zen[aria-pressed=true]{background:#c8102e;color:#fff}.qb .sas{border-color:#0b2a55;color:#0b2a55}.qb .sas[aria-pressed=true]{background:#0b2a55;color:#fff}
+.dsm{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 4px;flex:1 1 100%}.dsm .day{padding:3px 10px;border-radius:999px}.dsm .day b{display:inline;font-size:12px}.dsm .day small{display:none}.zen,.qb .zen{border-color:#c8102e;color:#c8102e}.zen[aria-pressed=true]{background:#c8102e;color:#fff}.qb .sas{border-color:#0b2a55;color:#0b2a55}.qb .sas[aria-pressed=true]{background:#0b2a55;color:#fff}
+.hl{text-decoration:none;text-align:center;display:block;border-color:#0b2a55!important;color:#0b2a55!important;background:#fff}.qb .hl{flex:1 1 0}.qb .zen{flex:1 1 0!important}.story{margin:6px 0 0;padding-left:18px;font-size:14px}.grat{margin-top:6px;font-weight:700;color:#0b2a55}.grat.medal{font-size:17px;color:#7a4b00}.teamc{box-shadow:0 0 0 3px #005da4,0 6px 18px rgba(0,93,164,.3)}.medalc{box-shadow:0 0 0 3px #e0b43a,0 6px 18px rgba(224,180,58,.35)}.medalc.m2{box-shadow:0 0 0 3px #aab4c2}.medalc.m3{box-shadow:0 0 0 3px #c98a4b}.mban{background:linear-gradient(90deg,#fff4cc,#ffe08a);border:2px solid #e0b43a;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-weight:800;color:#5c3a00}.mban div{font-weight:700;margin-top:4px}
+.zen{flex:0 0 auto;border:2px solid #0b2a55;background:#fff;color:#0b2a55;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}.zen[aria-pressed=true]{background:#0b2a55;color:#fff}.filters input{flex:1 1 200px}.ord{margin-top:6px;font-size:14.5px}.ord b{color:var(--blue)}.filters select{flex:1 1 180px}
+h2{font:italic 800 24px/1.1 var(--disp);text-transform:uppercase;margin:22px 0 8px}h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);margin-left:8px;font-style:normal}
+.muted{color:var(--muted)}
+.now{background:var(--surface);border:2px solid var(--blue);border-radius:var(--r);padding:12px 14px;margin-top:16px}.now h3{margin:0 0 6px;font:800 14px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.row{display:grid;grid-template-columns:78px 1fr;gap:12px;margin:10px 0}
+.time{text-align:right;font-variant-numeric:tabular-nums}.time b{display:block;font:800 22px/1 var(--disp)}.time span{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:var(--r);padding:11px 14px;box-shadow:var(--shadow)}
+.card.sp{border-left-color:var(--red)}.card.pt{border-left-color:var(--blue)}.card.te{border-left-color:var(--green)}.card.tm{border-left-color:var(--yellow)}
+.card.live{box-shadow:0 0 0 3px var(--blue)}.card.done{opacity:.6}
+.who{font-weight:700}.who .tm{font-weight:500}
+.cat{margin-top:3px;color:var(--muted);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:14.5px;align-items:center}
+.rn{display:inline-block;background:var(--navy);color:#fff;border-radius:7px;padding:1px 8px;font-weight:800}
+.pill{border-radius:99px;padding:1px 9px;font-size:13px;font-weight:700;background:var(--surface-2);border:1px solid var(--line)}
+.pill.g{background:#e3f6ea;border-color:#8fd3a9;color:#146b3a}.pill.b{background:#e2eefb;border-color:#9cc3ee;color:#124f94}.pill.r{background:#fdecea;border-color:#f0a5a1;color:#a3231d}
+.medal{font-size:20px}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0;font-size:15px}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:700;text-decoration:none;color:var(--ink)}
+footer{margin:30px 0 40px;font-size:14px;color:var(--muted)}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+</style></head><body>
+<header><div class="hdr"><div class="hdr-in">
+<div class="eyebrow">AETF · Open European Taekwon-Do ITF Cup 2026</div>
+<h1>Slovenska ekipa<br>dnevni razpored</h1>
+<p>Kdo, kdaj in na katerem borišču. Poreč, Intersport Sports Hall, Plava Laguna.</p>
+<div class="facts tn" id="facts"></div></div></div><div class="rib"></div></header>
+<div class="bar"><div class="wrap"><div class="filters"><div class="qb"><button id="bar" class="zen" type="button" aria-pressed="false">★ Barada</button><a id="hall" class="zen hl" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html" target="_blank" rel="noopener">▶ Live Hall</a><a id="strm" class="zen hl" href="https://combatsportlive.tv/competitions/aetf-open-european-cup-2026" target="_blank" rel="noopener">📺 Prenos v živo</a></div><input id="q" type="search" placeholder="Ime ali kategorija…" aria-label="Iskanje"></div><div id="days" class="dsm"></div></div></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><p>Viri: prijavni seznam in razpored na sportdata.org (Open European Taekwon-Do ITF Cup 2026). Časi so začetek in predviden konec blokov organizatorja; na boriščih lahko program poteka hitreje ali počasneje. Posamični vrstni red je znan po žrebu.</p>
+<p><a class="btn" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html" target="_blank" rel="noopener">Dvorana v živo (Hall Live Board) ›</a></p>
+<p>Pripravila: Sportmanagement by Zsuzsa Opra-Szabó, predsednica Odbora za trženje in komuniciranje AETF.</p></footer>
+<script>
+/*DATA*/
+const DAYS=[{d:"2026-12-11",n:"Petek",s:"11. dec."},{d:"2026-12-12",n:"Sobota",s:"12. dec."},{d:"2026-12-13",n:"Nedelja",s:"13. dec."}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tm=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
+function zg(){const p=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Zagreb",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).split(" ");return{d:p[0],t:p[1].slice(0,5)}}
+const nk=s=>s.toUpperCase().normalize("NFC").replace(/[^\p{L} ]/gu," ").split(/\s+/).filter(Boolean).sort().join(" ");
+function place(e){if(e.team)return 0;const r=LIVE.done&&LIVE.done[e.code];if(!r)return 0;const x=r.find(p=>nk(p[1])===nk(e.name));return x?x[0]:0}
+function closed(e){return (LIVE.closed||[]).includes(e.code)}
+const now=zg();const inEv=DAYS.some(d=>d.d===now.d);
+const S={day:inEv?now.d:DAYS[0].d,q:"",bar:false};
+const CL=[];
+
+function pass(e){return(!S.bar||/^barada /i.test(e.name))&&(!S.q||(e.name+" "+e.cat+" "+(e.members||"")).toLowerCase().includes(S.q.toLowerCase()))}
+function status(e){
+ const p=place(e);if(p)return `<span class="pill g">${["","🥇","🥈","🥉"][p]||""} ${p}. mesto</span>`;
+ if(e.date<now.d||(e.date===now.d&&closed(e)))return '<span class="pill">končano</span>';
+ if(e.date===now.d){const n=tm(now.t);if(n>=tm(e.start)&&n<=tm(e.end))return '<span class="pill b">blok poteka zdaj</span>'}
+ return ""}
+function ordOf(e){return(!e.team&&typeof ORD!=="undefined")?ORD[e.code+"|"+e.name]:null}
+function medalOf(e){const o=ordOf(e);const m=o&&o.s&&o.s.match(/^([123])\. mesto/);return m?+m[1]:0}
+function ordLine(e){const o=ordOf(e);if(!o)return"";const mm=medalOf(e);
+ const p=[];if(o.s)p.push(`<b>${esc(o.s)}</b>`);if(o.o&&!(o.r&&o.r.length))p.push(esc(o.o));if(o.t)p.push(`ocenjen vstop na borišče: <b>ca. ${o.t}</b> <span class="muted">(informativno)</span>`);
+ let h=p.length?`<div class="ord">${p.join(" · ")}</div>`:"";
+ if(o.r&&o.r.length)h+=`<ul class="story">${o.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ if(o.g)h+=`<div class="grat${mm?" medal":""}">${mm?["","🥇","🥈","🥉"][mm]+" ":""}${esc(o.g)}</div>`;
+ return h}
+function card(e){
+ const names=e.team?`<span class="who">⭐ ${esc(e.name)}</span>`:`<span class="who">${esc(e.name)}</span> `;
+ const live=e.date===now.d&&tm(now.t)>=tm(e.start)&&tm(now.t)<=tm(e.end);
+ const done=(e.date<now.d)||(e.date===now.d&&(closed(e)||place(e)));
+ return `<div class="row"><div class="time">${S.bar?`<span>${+e.date.slice(8)}. 12.</span>`:""}<b>${e.start}</b><span>–${e.end}</span></div><div class="card ${e.k}${e.team?" teamc":""}${live?" live":""}${done?" done":""}${medalOf(e)?" medalc m"+medalOf(e):""}">${names}
+ <div class="cat">${esc(e.cat)}</div>
+ <div class="meta"><a class="rn" style="text-decoration:none" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html#ring${e.ring}" target="_blank" rel="noopener" title="Live Hall">Borišče ${e.ring} ▶</a><span class="pill">${e.n} tekmovalcev</span>${status(e)}</div>${ordLine(e)}</div></div>`}
+function render(){
+ $("#bar").setAttribute("aria-pressed",S.bar?"true":"false");
+
+ const list=ENT.filter(pass);
+ const cnt={};list.forEach(e=>cnt[e.date]=(cnt[e.date]||0)+1);
+ $("#days").innerHTML=DAYS.map(d=>`<button class="day" data-d="${d.d}" aria-pressed="${S.day===d.d}"><b>${d.n}${d.d===now.d?" · DANES":""}</b><small>${d.s} · ${cnt[d.d]||0} startov</small></button>`).join("");
+ const ppl=new Set(ENT.map(e=>e.name).filter((n,i)=>!ENT[i].team));
+ $("#facts").innerHTML=`<div><b>${new Set(ENT.filter(e=>!e.team).map(e=>e.name)).size}</b>tekmovalcev</div><div><b>${ENT.length}</b>startov</div><div><b>${ENT.filter(e=>e.team).length}</b>ekip</div><div><b>Poreč</b>11.–13. dec.</div>`;
+ const meds=ENT.filter(e=>medalOf(e)).sort((a,b)=>medalOf(a)-medalOf(b));window.MBAN=meds.length?`<div class="mban">🏅 Medalje! Čestitamo!!! 🥳${meds.map(e=>`<div>${["","🥇","🥈","🥉"][medalOf(e)]} ${esc(e.name)} – ${esc(e.cat)}</div>`).join("")}</div>`:"";
+ const day=list.filter(e=>S.bar||e.date===S.day).sort((a,b)=>(S.bar?a.date.localeCompare(b.date):0)||tm(a.start)-tm(b.start)||a.ring-b.ring||a.name.localeCompare(b.name,"sl"));
+ let h="";
+ if(now.d===S.day){const n=tm(now.t);const cur=day.filter(e=>tm(e.start)<=n&&n<=tm(e.end)&&!closed(e)&&!place(e));const nx=day.filter(e=>tm(e.start)>n).slice(0,4);
+  h+=`<div class="now"><h3>Zdaj · ${now.t} (Poreč)</h3>`+(cur.length?cur.map(e=>`<div><span class="rn">R${e.ring}</span> <b>${e.start}</b> ${esc(e.name)} <span class="muted">· ${esc(e.cat)}</span></div>`).join(""):'<div class="muted">Trenutno ni slovenskega bloka v teku.</div>')+(nx.length?`<h3 style="margin-top:10px">Sledi</h3>`+nx.map(e=>`<div><span class="rn">R${e.ring}</span> <b>${e.start}</b> ${esc(e.name)} <span class="muted">· ${esc(e.cat)}</span></div>`).join(""):"")+"</div>"}
+ const d=DAYS.find(x=>x.d===S.day);
+ h+=`<h2>${S.bar?"Barada – vsi dnevi":d.n+", "+d.s}<small>${day.length} startov · borišče ${[...new Set(day.map(e=>e.ring))].sort((a,b)=>a-b).join(", ")||"–"}</small></h2>`;
+ h+=day.length?day.map(card).join(""):'<div class="empty">Za ta dan ni slovenskih startov, ki bi ustrezali filtru.</div>';
+ h+=`<div class="notice">Čas je uradni začetek in predviden konec bloka kategorije. Točen vrstni red tekmovalca je znan po žrebu; ${LIVE.updated?`zadnja posodobitev: <b>${esc(LIVE.updated)}</b>.`:"rezultati v živo se pojavijo po začetku tekmovanja."}</div>`;
+ $("#main").innerHTML=(window.MBAN||"")+h}
+$("#bar").addEventListener("click",()=>{S.bar=!S.bar;render()});document.addEventListener("click",ev=>{const b=ev.target.closest("[data-d]");if(b){S.day=b.dataset.d;render()}});
+
+$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();render()});
+render();setInterval(()=>{const n=zg();if(n.t!==now.t){now.t=n.t;now.d=n.d;render()}},30000);
+/*AUTORELOAD*/
+</script></body></html>
