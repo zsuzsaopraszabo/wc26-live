@@ -325,6 +325,9 @@ def main():
             if r:
                 ordd[code + "|" + name] = r
     stamp = now.strftime("%Y-%m-%d %H:%M")
+    if STAT["ok"] < 2:
+        print("no sportdata data fetched - keeping old data, no timestamp change")
+        return
     live["updated"] = stamp
     live["updatedLabel"] = now.strftime("%H:%M")
     prog["updated"] = stamp
