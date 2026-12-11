@@ -200,7 +200,8 @@ $("#liveBtn").addEventListener("click",()=>{S.day=NOW.d;S.live=true;render()});
 $("#tslider").addEventListener("input",e=>{S.live=false;S.t=+e.target.value;render()});
 $("#q").addEventListener("input",e=>{S.q=e.target.value;renderFind()});
 if(!inEvent()){S.live=false;S.t=540;if(NOW.d>DAYS[DAYS.length-1][0]){S.day=DAYS[DAYS.length-1][0]}}
-render();setInterval(()=>{if(S.live)render();else{NOW=nowZ();$("#clk").textContent=ft(NOW.m)}},30000);
+render();if(/^#ring\d$/.test(location.hash)){setTimeout(()=>{const e=document.querySelector(location.hash);if(e)e.scrollIntoView()},200)}
+setInterval(()=>{if(S.live)render();else{NOW=nowZ();$("#clk").textContent=ft(NOW.m)}},30000);
 setTimeout(function(){try{var u=new URL(location.href);u.searchParams.set("v",Date.now());location.replace(u.toString())}catch(e){try{location.reload()}catch(_){}}},5*60*1000);
 </script>
 </body>

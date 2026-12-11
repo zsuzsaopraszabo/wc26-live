@@ -20,7 +20,7 @@ select,input{padding:9px 11px;border-radius:10px;border:1px solid var(--line);ba
 .filters{display:flex;flex-wrap:wrap;gap:8px;width:100%}@media (max-width:700px){.bar{position:static}}
 .qb{display:flex;gap:8px;flex:1 1 100%}.qb .zen{flex:1 1 100%;padding:12px 8px;font-size:17px;border-color:#c8102e;color:#c8102e}.qb .zen[aria-pressed=true]{background:#c8102e;color:#fff}.qb .sas{border-color:#0b2a55;color:#0b2a55}.qb .sas[aria-pressed=true]{background:#0b2a55;color:#fff}
 .dsm{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 4px;flex:1 1 100%}.dsm .day{padding:3px 10px;border-radius:999px}.dsm .day b{display:inline;font-size:12px}.dsm .day small{display:none}.zen,.qb .zen{border-color:#c8102e;color:#c8102e}.zen[aria-pressed=true]{background:#c8102e;color:#fff}.qb .sas{border-color:#0b2a55;color:#0b2a55}.qb .sas[aria-pressed=true]{background:#0b2a55;color:#fff}
-.zen{flex:0 0 auto;border:2px solid #0b2a55;background:#fff;color:#0b2a55;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}.zen[aria-pressed=true]{background:#0b2a55;color:#fff}.filters input{flex:1 1 200px}.ord{margin-top:6px;font-size:14.5px}.ord b{color:var(--blue)}.filters select{flex:1 1 180px}
+.hl{text-decoration:none;text-align:center;display:block;border-color:#0b2a55!important;color:#0b2a55!important;background:#fff}.qb .hl{flex:1 1 0}.qb .zen{flex:1 1 0!important}.zen{flex:0 0 auto;border:2px solid #0b2a55;background:#fff;color:#0b2a55;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}.zen[aria-pressed=true]{background:#0b2a55;color:#fff}.filters input{flex:1 1 200px}.ord{margin-top:6px;font-size:14.5px}.ord b{color:var(--blue)}.filters select{flex:1 1 180px}
 h2{font:italic 800 24px/1.1 var(--disp);text-transform:uppercase;margin:22px 0 8px}h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);margin-left:8px;font-style:normal}
 .muted{color:var(--muted)}
 .now{background:var(--surface);border:2px solid var(--blue);border-radius:var(--r);padding:12px 14px;margin-top:16px}.now h3{margin:0 0 6px;font:800 14px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
@@ -46,7 +46,7 @@ footer{margin:30px 0 40px;font-size:14px;color:var(--muted)}
 <h1>Magyar csapat<br>napi időrend</h1>
 <p>Ki, mikor, melyik páston. Poreč, Intersport Sports Hall, Plava Laguna.</p>
 <div class="facts tn" id="facts"></div></div></div><div class="rib"></div></header>
-<div class="bar"><div class="wrap"><div class="filters"><div class="qb"><button id="zen" class="zen" type="button" aria-pressed="false">★ Zen Power</button></div><input id="q" type="search" placeholder="Név, klub vagy versenyszám…" aria-label="Keresés"><select id="fc" aria-label="Klub"></select></div><div id="days" class="dsm"></div></div></div>
+<div class="bar"><div class="wrap"><div class="filters"><div class="qb"><button id="zen" class="zen" type="button" aria-pressed="false">★ Zen Power</button><a id="hall" class="zen hl" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html" target="_blank" rel="noopener">▶ Live Hall</a></div><input id="q" type="search" placeholder="Név, klub vagy versenyszám…" aria-label="Keresés"><select id="fc" aria-label="Klub"></select></div><div id="days" class="dsm"></div></div></div>
 <main class="wrap" id="main"></main>
 <footer class="wrap"><p>Források: sportdata.org nevezési lista és időrend (Open European Taekwon-Do ITF Cup 2026). Az időpontok a szervezői blokkok kezdete és tervezett vége, a pástokon a program előbb vagy később is haladhat. Az egyéni sorrend a sorsolás után válik ismertté.</p>
 <p><a class="btn" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html" target="_blank" rel="noopener">Csarnok élőben (Hall Live Board) ›</a></p>
@@ -78,7 +78,7 @@ function card(e){
  const done=(e.date<now.d)||(e.date===now.d&&(closed(e)||place(e)));
  return `<div class="row"><div class="time"><b>${e.start}</b><span>–${e.end}</span></div><div class="card ${e.k}${live?" live":""}${done?" done":""}">${names}
  <div class="cat">${esc(e.cat)}</div>
- <div class="meta"><span class="rn">Ring ${e.ring}</span><span class="pill">${e.n} induló</span>${status(e)}</div>${ordLine(e)}</div></div>`}
+ <div class="meta"><a class="rn" style="text-decoration:none" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html#ring${e.ring}" target="_blank" rel="noopener" title="Live Hall">Ring ${e.ring} ▶</a><span class="pill">${e.n} induló</span>${status(e)}</div>${ordLine(e)}</div></div>`}
 function render(){
  $("#zen").setAttribute("aria-pressed",S.club===ZEN?"true":"false");$("#fc").value=S.club;
  const list=ENT.filter(pass);
