@@ -139,7 +139,7 @@ function liveRetime(){B.forEach(b=>{b.lS=b.lE=null});
    else{b.lS=Math.max(prev,TP(b,"s"));b.lE=b.lS+dur}
    prev=b.lE}}}
 const tt=(d,m)=>DELAY[d]?`<span style="color:var(--red);font-weight:700">~${ft(m)}</span>`:ft(m);
-function renderDays(){$("#days").innerHTML=DAYS.map(([d,dn,dd])=>`<button class="day${inEvent()&&d<NOW.d?" past":""}" data-day="${d}" aria-pressed="${S.day===d}"><b>${dn}${d===NOW.d?'<span class="today">TODAY</span>':""}</b><small>${dd}${DELAY[d]?" · delay":""}</small></button>`).join("")+`<a class="day hunb" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hu.html"><b>HUN időrend</b><small>magyar csapat</small></a>`}
+function renderDays(){$("#days").innerHTML=DAYS.map(([d,dn,dd])=>`<button class="day${inEvent()&&d<NOW.d?" past":""}" data-day="${d}" aria-pressed="${S.day===d}"><b>${dn}${d===NOW.d?'<span class="today">TODAY</span>':""}</b><small>${dd}${DELAY[d]?" · delay":""}</small></button>`).join("")+`<a class="day hunb" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hu.html"><b>HUN időrend</b><small>magyar csapat</small></a><a class="day" style="text-decoration:none;display:block" href="https://combatsportlive.tv/competitions/aetf-open-european-cup-2026" target="_blank" rel="noopener"><b>📺 Live stream</b><small>CombatSportLive.TV</small></a>`}
 function daySpan(d){const L=B.filter(b=>b.date===d);return{st:Math.min(...L.map(b=>T(b,"s"))),en:Math.max(...L.map(b=>T(b,"e")))}}
 function renderTime(){const t=curT();$("#tlabel").textContent=ft(t);const sp=daySpan(S.day),sl=$("#tslider");sl.min=sp.st-30;sl.max=sp.en+15;sl.value=t;
  const W=sp.en+15-(sp.st-30),pc=m=>Math.max(0,Math.min(100,(m-(sp.st-30))/W*100));const seg=(a,b,c)=>`<i style="width:${pc(b)-pc(a)}%;background:${c}"></i>`;
