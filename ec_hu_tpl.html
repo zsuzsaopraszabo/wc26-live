@@ -20,7 +20,8 @@ select,input{padding:9px 11px;border-radius:10px;border:1px solid var(--line);ba
 .filters{display:flex;flex-wrap:wrap;gap:8px;width:100%}@media (max-width:700px){.bar{position:static}}
 .qb{display:flex;gap:8px;flex:1 1 100%}.qb .zen{flex:1 1 100%;padding:12px 8px;font-size:17px;border-color:#c8102e;color:#c8102e}.qb .zen[aria-pressed=true]{background:#c8102e;color:#fff}.qb .sas{border-color:#0b2a55;color:#0b2a55}.qb .sas[aria-pressed=true]{background:#0b2a55;color:#fff}
 .dsm{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 4px;flex:1 1 100%}.dsm .day{padding:3px 10px;border-radius:999px}.dsm .day b{display:inline;font-size:12px}.dsm .day small{display:none}.zen,.qb .zen{border-color:#c8102e;color:#c8102e}.zen[aria-pressed=true]{background:#c8102e;color:#fff}.qb .sas{border-color:#0b2a55;color:#0b2a55}.qb .sas[aria-pressed=true]{background:#0b2a55;color:#fff}
-.hl{text-decoration:none;text-align:center;display:block;border-color:#0b2a55!important;color:#0b2a55!important;background:#fff}.qb .hl{flex:1 1 0}.qb .zen{flex:1 1 0!important}.zen{flex:0 0 auto;border:2px solid #0b2a55;background:#fff;color:#0b2a55;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}.zen[aria-pressed=true]{background:#0b2a55;color:#fff}.filters input{flex:1 1 200px}.ord{margin-top:6px;font-size:14.5px}.ord b{color:var(--blue)}.filters select{flex:1 1 180px}
+.hl{text-decoration:none;text-align:center;display:block;border-color:#0b2a55!important;color:#0b2a55!important;background:#fff}.qb .hl{flex:1 1 0}.qb .zen{flex:1 1 0!important}.story{margin:6px 0 0;padding-left:18px;font-size:14px}.grat{margin-top:6px;font-weight:700;color:#0b2a55}.grat.medal{font-size:17px;color:#7a4b00}.medalc{box-shadow:0 0 0 3px #e0b43a,0 6px 18px rgba(224,180,58,.35)}.medalc.m2{box-shadow:0 0 0 3px #aab4c2}.medalc.m3{box-shadow:0 0 0 3px #c98a4b}.mban{background:linear-gradient(90deg,#fff4cc,#ffe08a);border:2px solid #e0b43a;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-weight:800;color:#5c3a00}.mban div{font-weight:700;margin-top:4px}
+.zen{flex:0 0 auto;border:2px solid #0b2a55;background:#fff;color:#0b2a55;border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer}.zen[aria-pressed=true]{background:#0b2a55;color:#fff}.filters input{flex:1 1 200px}.ord{margin-top:6px;font-size:14.5px}.ord b{color:var(--blue)}.filters select{flex:1 1 180px}
 h2{font:italic 800 24px/1.1 var(--disp);text-transform:uppercase;margin:22px 0 8px}h2 small{font:500 13px var(--body);text-transform:none;color:var(--muted);margin-left:8px;font-style:normal}
 .muted{color:var(--muted)}
 .now{background:var(--surface);border:2px solid var(--blue);border-radius:var(--r);padding:12px 14px;margin-top:16px}.now h3{margin:0 0 6px;font:800 14px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
@@ -70,14 +71,19 @@ function status(e){
  if(e.date<now.d||(e.date===now.d&&closed(e)))return '<span class="pill">lezajlott</span>';
  if(e.date===now.d){const n=tm(now.t);if(n>=tm(e.start)&&n<=tm(e.end))return '<span class="pill b">most folyik a blokk</span>'}
  return ""}
-function ordLine(e){if(e.team)return"";const o=(typeof ORD!=="undefined")&&ORD[e.code+"|"+e.name];if(!o)return"";
- const p=[];if(o.s)p.push(`<b>${esc(o.s)}</b>`);if(o.o)p.push(esc(o.o));if(o.t)p.push(`becsült pástra lépés: <b>kb. ${o.t}</b> <span class="muted">(tájékoztató)</span>`);
- return p.length?`<div class="ord">${p.join(" · ")}</div>`:""}
+function ordOf(e){return(!e.team&&typeof ORD!=="undefined")?ORD[e.code+"|"+e.name]:null}
+function medalOf(e){const o=ordOf(e);const m=o&&o.s&&o.s.match(/^([123])\. hely/);return m?+m[1]:0}
+function ordLine(e){const o=ordOf(e);if(!o)return"";const mm=medalOf(e);
+ const p=[];if(o.s)p.push(`<b>${esc(o.s)}</b>`);if(o.o&&!(o.r&&o.r.length))p.push(esc(o.o));if(o.t)p.push(`becsült pástra lépés: <b>kb. ${o.t}</b> <span class="muted">(tájékoztató)</span>`);
+ let h=p.length?`<div class="ord">${p.join(" · ")}</div>`:"";
+ if(o.r&&o.r.length)h+=`<ul class="story">${o.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ if(o.g)h+=`<div class="grat${mm?" medal":""}">${mm?["","🥇","🥈","🥉"][mm]+" ":""}${esc(o.g)}</div>`;
+ return h}
 function card(e){
  const names=e.team?`<span class="who">${esc(e.name)}</span><div class="muted" style="font-size:14px">Csapat: ${esc(e.members)}</div>`:`<span class="who">${esc(e.name)}</span> <span class="tm muted">· ${esc(e.club)}</span>`;
  const live=e.date===now.d&&tm(now.t)>=tm(e.start)&&tm(now.t)<=tm(e.end);
  const done=(e.date<now.d)||(e.date===now.d&&(closed(e)||place(e)));
- return `<div class="row"><div class="time"><b>${e.start}</b><span>–${e.end}</span></div><div class="card ${e.k}${live?" live":""}${done?" done":""}">${names}
+ return `<div class="row"><div class="time"><b>${e.start}</b><span>–${e.end}</span></div><div class="card ${e.k}${live?" live":""}${done?" done":""}${medalOf(e)?" medalc m"+medalOf(e):""}">${names}
  <div class="cat">${esc(e.cat)}</div>
  <div class="meta"><a class="rn" style="text-decoration:none" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html#ring${e.ring}" target="_blank" rel="noopener" title="Live Hall">Ring ${e.ring} ▶</a><span class="pill">${e.n} induló</span>${status(e)}</div>${ordLine(e)}</div></div>`}
 function render(){
@@ -87,6 +93,7 @@ function render(){
  $("#days").innerHTML=DAYS.map(d=>`<button class="day" data-d="${d.d}" aria-pressed="${S.day===d.d}"><b>${d.n}${d.d===now.d?" · MA":""}</b><small>${d.s} · ${cnt[d.d]||0} start</small></button>`).join("");
  const ppl=new Set(ENT.map(e=>e.name).filter((n,i)=>!ENT[i].team));
  $("#facts").innerHTML=`<div><b>${new Set(ENT.filter(e=>!e.team).map(e=>e.name)).size}</b>versenyző</div><div><b>${ENT.length}</b>start</div><div><b>${CL.length}</b>klub</div><div><b>Poreč</b>dec. 11–13.</div>`;
+ const meds=ENT.filter(e=>medalOf(e)).sort((a,b)=>medalOf(a)-medalOf(b));window.MBAN=meds.length?`<div class="mban">🏅 Érmesek! Gratulálunk!!! 🥳${meds.map(e=>`<div>${["","🥇","🥈","🥉"][medalOf(e)]} ${esc(e.name)} – ${esc(e.cat)}</div>`).join("")}</div>`:"";
  const day=list.filter(e=>e.date===S.day).sort((a,b)=>tm(a.start)-tm(b.start)||a.ring-b.ring||a.name.localeCompare(b.name,"hu"));
  let h="";
  if(now.d===S.day){const n=tm(now.t);const cur=day.filter(e=>tm(e.start)<=n&&n<=tm(e.end)&&!closed(e)&&!place(e));const nx=day.filter(e=>tm(e.start)>n).slice(0,4);
@@ -95,7 +102,7 @@ function render(){
  h+=`<h2>${d.n}, ${d.s}<small>${day.length} start · ring ${[...new Set(day.map(e=>e.ring))].sort((a,b)=>a-b).join(", ")||"–"}</small></h2>`;
  h+=day.length?day.map(card).join(""):'<div class="empty">Erre a napra a szűrésnek megfelelő magyar start nincs.</div>';
  h+=`<div class="notice">Az időpont a kategória blokkjának hivatalos kezdete és tervezett vége. Egy versenyző pontos sorrendje a sorsolás után látszik; ${LIVE.updated?`utolsó frissítés: <b>${esc(LIVE.updated)}</b>.`:"az élő eredmények a verseny kezdete után kerülnek ide."}</div>`;
- $("#main").innerHTML=h}
+ $("#main").innerHTML=(window.MBAN||"")+h}
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-d]");if(b){S.day=b.dataset.d;render()}});
 $("#zen").addEventListener("click",()=>{S.club=S.club===ZEN?"":ZEN;render()});
 $("#q").addEventListener("input",e=>{S.q=e.target.value.trim();render()});$("#fc").addEventListener("change",e=>{S.club=e.target.value;render()});

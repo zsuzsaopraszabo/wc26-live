@@ -20,7 +20,7 @@
 .updpill{display:block;width:max-content;max-width:100%;margin:8px 0 0 auto;background:rgba(255,255,255,.95);color:#0b2a55;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;text-transform:none!important;letter-spacing:0!important}
 .bar{border-bottom:1px solid var(--line)}.bar-in{max-width:1380px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 16px}
 .days{display:flex;gap:6px;flex:1 1 100%;overflow-x:auto}
-.day{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap;text-align:left}
+.hunb{margin-left:auto;background:#c8102e!important;border-color:#c8102e!important;color:#fff!important;text-decoration:none;display:block}.hunb small{color:#fff!important;opacity:.9}.day{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap;text-align:left}
 .day b{display:block;font:800 20px/1.1 var(--disp);text-transform:uppercase}.day small{color:var(--muted);font-size:14px}
 .day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.day[aria-pressed=true] small{color:inherit;opacity:.8}.day.past{opacity:.5}
 .today{background:var(--red);color:#fff;border-radius:4px;padding:0 4px;font:700 10px/1.5 var(--body);margin-left:4px;vertical-align:2px}
@@ -75,7 +75,7 @@ details.day-list{border-top:1px solid var(--line)}details.day-list summary{curso
 </head>
 <body>
 <header class="hdr"><div class="hdr-in">
-  <div style="min-width:0"><a href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hu.html" style="display:inline-block;margin:0 0 8px;padding:7px 14px;border-radius:10px;background:#c8102e;color:#fff;font-weight:800;text-decoration:none;font-size:14px">← Magyar csapat időrend</a><div class="eyebrow">AETF · Open European Taekwon-Do ITF Cup · Poreč 2026</div><h1>Hall Live Board</h1><div class="sub">Intersport Sports Hall, Plava Laguna, Poreč · 11–13 December 2026</div></div>
+  <div style="min-width:0"><div class="eyebrow">AETF · Open European Taekwon-Do ITF Cup · Poreč 2026</div><h1>Hall Live Board</h1><div class="sub">Intersport Sports Hall, Plava Laguna, Poreč · 11–13 December 2026</div></div>
   <div class="clock"><b id="clk" class="tn">--:--</b><span>Poreč time (CET)</span><span class="updpill" id="upd"></span></div>
 </div></header>
 <div class="bar"><div class="bar-in">
@@ -139,7 +139,7 @@ function liveRetime(){B.forEach(b=>{b.lS=b.lE=null});
    else{b.lS=Math.max(prev,TP(b,"s"));b.lE=b.lS+dur}
    prev=b.lE}}}
 const tt=(d,m)=>DELAY[d]?`<span style="color:var(--red);font-weight:700">~${ft(m)}</span>`:ft(m);
-function renderDays(){$("#days").innerHTML=DAYS.map(([d,dn,dd])=>`<button class="day${inEvent()&&d<NOW.d?" past":""}" data-day="${d}" aria-pressed="${S.day===d}"><b>${dn}${d===NOW.d?'<span class="today">TODAY</span>':""}</b><small>${dd}${DELAY[d]?" · delay":""}</small></button>`).join("")}
+function renderDays(){$("#days").innerHTML=DAYS.map(([d,dn,dd])=>`<button class="day${inEvent()&&d<NOW.d?" past":""}" data-day="${d}" aria-pressed="${S.day===d}"><b>${dn}${d===NOW.d?'<span class="today">TODAY</span>':""}</b><small>${dd}${DELAY[d]?" · delay":""}</small></button>`).join("")+`<a class="day hunb" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hu.html"><b>HUN időrend</b><small>magyar csapat</small></a>`}
 function daySpan(d){const L=B.filter(b=>b.date===d);return{st:Math.min(...L.map(b=>T(b,"s"))),en:Math.max(...L.map(b=>T(b,"e")))}}
 function renderTime(){const t=curT();$("#tlabel").textContent=ft(t);const sp=daySpan(S.day),sl=$("#tslider");sl.min=sp.st-30;sl.max=sp.en+15;sl.value=t;
  const W=sp.en+15-(sp.st-30),pc=m=>Math.max(0,Math.min(100,(m-(sp.st-30))/W*100));const seg=(a,b,c)=>`<i style="width:${pc(b)-pc(a)}%;background:${c}"></i>`;
