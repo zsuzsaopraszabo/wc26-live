@@ -16,6 +16,9 @@ END = datetime.datetime(2026, 12, 14, 0, 0, tzinfo=TZ)
 SES = requests.Session()
 SES.headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 LAST = [0.0]
+T0 = time.time()
+BUDGET = 420
+STAT = {"ok": 0, "fail": 0}
 
 
 def jl(name, default):
@@ -29,8 +32,10 @@ def jw(name, obj):
     json.dump(obj, open(os.path.join(D, name), "w"), ensure_ascii=False, separators=(",", ":"))
 
 
-def get(path, tries=3):
+def get(path, tries=2):
     for k in range(tries):
+        if time.time() - T0 > BUDGET:
+            return ""
         wait = 1.3 - (time.time() - LAST[0])
         if wait > 0:
             time.sleep(wait)
@@ -39,9 +44,11 @@ def get(path, tries=3):
             LAST[0] = time.time()
             t = r.text
             if r.status_code == 200 and "Rate Limit" not in t and "Waiting Room" not in t and len(t) > 1500:
+                STAT["ok"] += 1
                 return t
+            print("bad response", r.status_code, len(t), ("RATE" if "Rate Limit" in t else "WAIT" if "Waiting" in t else ""), flush=True)
             if "Rate Limit" in t:
-                time.sleep(25)
+                time.sleep(12)
         except Exception as e:
             print("fetch error", e, file=sys.stderr)
             time.sleep(3)
@@ -325,6 +332,7 @@ def main():
     jw("ec_prog.json", prog)
     jw("ec_ord.json", ordd)
     build(blocks, hu, live, prog, ordd)
+    print("fetch ok", STAT["ok"], "secs", int(time.time() - T0))
     print("ok", stamp, "podiums", len(live["done"]))
 
 
