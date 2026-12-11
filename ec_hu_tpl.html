@@ -71,7 +71,8 @@ function status(e){
  if(e.date===now.d){const n=tm(now.t);if(n>=tm(e.start)&&n<=tm(e.end))return '<span class="pill b">most folyik a blokk</span>'}
  return ""}
 function ordLine(e){if(e.team)return"";const o=(typeof ORD!=="undefined")&&ORD[e.code+"|"+e.name];if(!o)return"";
- return `<div class="ord">${o.s?`<b>${esc(o.s)}</b> · `:""}${o.o?esc(o.o):""}${o.t?` · becsült pástra lépés: <b>kb. ${o.t}</b> <span class="muted">(tájékoztató)</span>`:""}</div>`}
+ const p=[];if(o.s)p.push(`<b>${esc(o.s)}</b>`);if(o.o)p.push(esc(o.o));if(o.t)p.push(`becsült pástra lépés: <b>kb. ${o.t}</b> <span class="muted">(tájékoztató)</span>`);
+ return p.length?`<div class="ord">${p.join(" · ")}</div>`:""}
 function card(e){
  const names=e.team?`<span class="who">${esc(e.name)}</span><div class="muted" style="font-size:14px">Csapat: ${esc(e.members)}</div>`:`<span class="who">${esc(e.name)}</span> <span class="tm muted">· ${esc(e.club)}</span>`;
  const live=e.date===now.d&&tm(now.t)>=tm(e.start)&&tm(now.t)<=tm(e.end);
