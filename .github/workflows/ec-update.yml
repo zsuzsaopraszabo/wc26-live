@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: "0,30 9-19 11 12 *"
     - cron: "0 20 11 12 *"
+    - cron: "*/7 8-18 12,13 12 *"
   workflow_dispatch:
 concurrency:
   group: ec-update
