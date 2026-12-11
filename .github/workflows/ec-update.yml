@@ -1,0 +1,33 @@
+name: EC Porec live update
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: ec-update
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python ec_update.py
+      - name: Commit changes
+        run: |
+          git config user.name "ec-live-bot"
+          git config user.email "ec-live-bot@users.noreply.github.com"
+          git add ec26hall.html ec26hu.html ec_live.json ec_prog.json ec_ord.json
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "EC live update"; git push; fi
+      - name: Trigger Pages build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
