@@ -41,12 +41,12 @@ h2{font:italic 800 24px/1.1 var(--disp);text-transform:uppercase;margin:22px 0 8
 .btn{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:700;text-decoration:none;color:var(--ink)}
 footer{margin:30px 0 40px;font-size:14px;color:var(--muted)}
 .empty{padding:20px;text-align:center;color:var(--muted)}
-</style></head><body>
+.updpill{display:inline-block;margin-top:10px;background:rgba(255,255,255,.95);color:#0b2a55;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}</style></head><body>
 <header><div class="hdr"><div class="hdr-in">
 <div class="eyebrow">AETF · Open European Taekwon-Do ITF Cup 2026</div>
 <h1>Slovenska ekipa<br>dnevni razpored</h1>
 <p>Kdo, kdaj in na katerem borišču. Poreč, Intersport Sports Hall, Plava Laguna.</p>
-<div class="facts tn" id="facts"></div></div></div><div class="rib"></div></header>
+<div class="facts tn" id="facts"></div><div class="updpill" id="upd"></div></div></div><div class="rib"></div></header>
 <div class="bar"><div class="wrap"><div class="filters"><div class="qb"><button id="bar" class="zen" type="button" aria-pressed="false">★ Barada</button><a id="hall" class="zen hl" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html" target="_blank" rel="noopener">▶ Live Hall</a><a id="strm" class="zen hl" href="https://combatsportlive.tv/competitions/aetf-open-european-cup-2026" target="_blank" rel="noopener">📺 Prenos v živo</a></div><input id="q" type="search" placeholder="Ime ali kategorija…" aria-label="Iskanje"></div><div id="days" class="dsm"></div></div></div>
 <main class="wrap" id="main"></main>
 <footer class="wrap"><p>Viri: prijavni seznam in razpored na sportdata.org (Open European Taekwon-Do ITF Cup 2026). Časi so začetek in predviden konec blokov organizatorja; na boriščih lahko program poteka hitreje ali počasneje. Posamični vrstni red je znan po žrebu.</p>
@@ -93,7 +93,7 @@ function render(){
  const cnt={};list.forEach(e=>cnt[e.date]=(cnt[e.date]||0)+1);
  $("#days").innerHTML=DAYS.map(d=>`<button class="day" data-d="${d.d}" aria-pressed="${S.day===d.d}"><b>${d.n}${d.d===now.d?" · DANES":""}</b><small>${d.s} · ${cnt[d.d]||0} startov</small></button>`).join("");
  const ppl=new Set(ENT.map(e=>e.name).filter((n,i)=>!ENT[i].team));
- $("#facts").innerHTML=`<div><b>${new Set(ENT.filter(e=>!e.team).map(e=>e.name)).size}</b>tekmovalcev</div><div><b>${ENT.length}</b>startov</div><div><b>${ENT.filter(e=>e.team).length}</b>ekip</div><div><b>Poreč</b>11.–13. dec.</div>`;
+ {const d=(LIVE&&LIVE.updated)||"";$("#upd").textContent=d?`🔄 Posodobljeno: ${`${+d.slice(8,10)}. ${+d.slice(5,7)}. ${d.slice(11,16)}`}`:"";}$("#facts").innerHTML=`<div><b>${new Set(ENT.filter(e=>!e.team).map(e=>e.name)).size}</b>tekmovalcev</div><div><b>${ENT.length}</b>startov</div><div><b>${ENT.filter(e=>e.team).length}</b>ekip</div><div><b>Poreč</b>11.–13. dec.</div>`;
  const meds=ENT.filter(e=>medalOf(e));const mds=[...new Set(meds.map(e=>e.date))].sort().reverse();window.MBAN=meds.length?`<div class="mban"><div class="mh">🏅 Medalje! Čestitamo!!! 🥳</div>${mds.map(dt=>{const dd=DAYS.find(x=>x.d===dt);return `<div class="mday"><b>${dd?esc(dd.n):dt} – medalje</b>${meds.filter(e=>e.date===dt).sort((a,b)=>medalOf(a)-medalOf(b)||tm(a.start)-tm(b.start)).map(e=>`<div>${["","🥇","🥈","🥉"][medalOf(e)]} ${esc(e.name)} – ${esc(e.cat)}</div>`).join("")}</div>`}).join("")}</div>`:"";
  const day=list.filter(e=>S.bar||e.date===S.day).sort((a,b)=>(S.bar?a.date.localeCompare(b.date):0)||tm(a.start)-tm(b.start)||a.ring-b.ring||a.name.localeCompare(b.name,"sl"));
  let h="";

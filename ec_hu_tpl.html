@@ -41,12 +41,12 @@ h2{font:italic 800 24px/1.1 var(--disp);text-transform:uppercase;margin:22px 0 8
 .btn{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:700;text-decoration:none;color:var(--ink)}
 footer{margin:30px 0 40px;font-size:14px;color:var(--muted)}
 .empty{padding:20px;text-align:center;color:var(--muted)}
-</style></head><body>
+.updpill{display:inline-block;margin-top:10px;background:rgba(255,255,255,.95);color:#0b2a55;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}</style></head><body>
 <header><div class="hdr"><div class="hdr-in">
 <div class="eyebrow">AETF · Open European Taekwon-Do ITF Cup 2026</div>
 <h1>Magyar csapat<br>napi időrend</h1>
 <p>Ki, mikor, melyik páston. Poreč, Intersport Sports Hall, Plava Laguna.</p>
-<div class="facts tn" id="facts"></div></div></div><div class="rib"></div></header>
+<div class="facts tn" id="facts"></div><div class="updpill" id="upd"></div></div></div><div class="rib"></div></header>
 <div class="bar"><div class="wrap"><div class="filters"><div class="qb"><button id="zen" class="zen" type="button" aria-pressed="false">★ Zen Power</button><a id="hall" class="zen hl" href="https://zsuzsaopraszabo.github.io/wc26-live/ec26hall.html" target="_blank" rel="noopener">▶ Live Hall</a><a id="strm" class="zen hl" href="https://combatsportlive.tv/competitions/aetf-open-european-cup-2026" target="_blank" rel="noopener">📺 Élő közvetítés</a></div><input id="q" type="search" placeholder="Név, klub vagy versenyszám…" aria-label="Keresés"><select id="fc" aria-label="Klub"></select></div><div id="days" class="dsm"></div></div></div>
 <main class="wrap" id="main"></main>
 <footer class="wrap"><p>Források: sportdata.org nevezési lista és időrend (Open European Taekwon-Do ITF Cup 2026). Az időpontok a szervezői blokkok kezdete és tervezett vége, a pástokon a program előbb vagy később is haladhat. Az egyéni sorrend a sorsolás után válik ismertté.</p>
@@ -92,7 +92,7 @@ function render(){
  const cnt={};list.forEach(e=>cnt[e.date]=(cnt[e.date]||0)+1);
  $("#days").innerHTML=DAYS.map(d=>`<button class="day" data-d="${d.d}" aria-pressed="${S.day===d.d}"><b>${d.n}${d.d===now.d?" · MA":""}</b><small>${d.s} · ${cnt[d.d]||0} start</small></button>`).join("");
  const ppl=new Set(ENT.map(e=>e.name).filter((n,i)=>!ENT[i].team));
- $("#facts").innerHTML=`<div><b>${new Set(ENT.filter(e=>!e.team).map(e=>e.name)).size}</b>versenyző</div><div><b>${ENT.length}</b>start</div><div><b>${CL.length}</b>klub</div><div><b>Poreč</b>dec. 11–13.</div>`;
+ {const d=(LIVE&&LIVE.updated)||"";$("#upd").textContent=d?`🔄 Frissítve: ${`${d.slice(8,10)}.${d.slice(5,7)}. ${d.slice(11,16)}`}`:"";}$("#facts").innerHTML=`<div><b>${new Set(ENT.filter(e=>!e.team).map(e=>e.name)).size}</b>versenyző</div><div><b>${ENT.length}</b>start</div><div><b>${CL.length}</b>klub</div><div><b>Poreč</b>dec. 11–13.</div>`;
  const meds=ENT.filter(e=>medalOf(e));const mds=[...new Set(meds.map(e=>e.date))].sort().reverse();window.MBAN=meds.length?`<div class="mban"><div class="mh">🏅 Érmesek! Gratulálunk!!! 🥳</div>${mds.map(dt=>{const dd=DAYS.find(x=>x.d===dt);return `<div class="mday"><b>${dd?esc(dd.n):dt} érmesei</b>${meds.filter(e=>e.date===dt).sort((a,b)=>medalOf(a)-medalOf(b)||tm(a.start)-tm(b.start)).map(e=>`<div>${["","🥇","🥈","🥉"][medalOf(e)]} ${esc(e.name)} – ${esc(e.cat)}</div>`).join("")}</div>`}).join("")}</div>`:"";
  const day=list.filter(e=>e.date===S.day).sort((a,b)=>tm(a.start)-tm(b.start)||a.ring-b.ring||a.name.localeCompare(b.name,"hu"));
  let h="";
